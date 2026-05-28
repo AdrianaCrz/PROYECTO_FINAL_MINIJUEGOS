@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS minijuegos_db;
+
+USE minijuegos_db;
+
+CREATE TABLE IF NOT EXISTS jugadores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS puntajes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    jugador_id INT NOT NULL,
+    juego VARCHAR(50) NOT NULL,
+    puntaje INT NOT NULL DEFAULT 0,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (jugador_id) REFERENCES jugadores(id)
+);
